@@ -1,0 +1,40 @@
+/* =========================================
+   Terminal Theme Keyboard Focus Styles
+   ========================================= */
+
+:root {
+  --terminal-focus-color: #4ade80;
+  --terminal-focus-glow: rgba(74, 222, 128, 0.35);
+  --terminal-focus-bg: rgba(74, 222, 128, 0.08);
+}
+
+/* Visible keyboard focus for interactive controls. */
+:focus-visible {
+  outline: 2px solid var(--terminal-focus-color);
+  outline-offset: 3px;
+  box-shadow: 0 0 10px var(--terminal-focus-glow);
+  border-radius: 3px;
+}
+
+a:focus-visible {
+  background-color: var(--terminal-focus-bg);
+  color: #ffffff;
+}
+
+/* Highlight the whole project card while one of its controls has focus. */
+.project-card:focus-within,
+.project-card:focus-visible {
+  outline: 2px solid var(--terminal-focus-color);
+  outline-offset: 4px;
+  border-color: var(--terminal-focus-color);
+  box-shadow: 0 0 16px var(--terminal-focus-glow);
+  transform: translateY(-2px);
+  transition: box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+/* Keep an indicator on the focused link without duplicating the card outline. */
+.project-card a:focus-visible {
+  outline: 1px dashed var(--terminal-focus-color);
+  outline-offset: 2px;
+  box-shadow: none;
+}
